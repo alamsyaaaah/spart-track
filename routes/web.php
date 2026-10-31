@@ -30,6 +30,7 @@ Route::post('/logout', [AuthController::class, 'logout'])
 // Halaman yang memerlukan login
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])
+        ->middleware('role:Admin')
         ->name('dashboard');
 
     Route::resource('spareparts', SparepartController::class);

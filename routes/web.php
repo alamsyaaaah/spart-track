@@ -8,6 +8,9 @@ use App\Http\Controllers\SparepartController;
 use App\Http\Controllers\StokController;
 use App\Http\Controllers\TokoController;
 use App\Http\Controllers\RakController;
+use App\Http\Controllers\PegawaiController;
+use App\Http\Controllers\TransaksiController;
+use App\Http\Controllers\LaporanController;
 
 // Halaman utama
 Route::get('/', function () {
@@ -41,4 +44,17 @@ Route::middleware('auth')->group(function () {
     Route::resource('toko', TokoController::class);
 
     Route::resource('rak', RakController::class);
+
+    // Transaksi
+    Route::get('/transaksi', [TransaksiController::class, 'index'])
+        ->name('transaksi.index');
+
+    // Laporan
+    Route::get('/laporan', [LaporanController::class, 'index'])
+        ->name('laporan.index');
+
+    // Manajemen Pegawai (Khusus Admin: membuat dan mengelola akun pegawai)
+    Route::middleware('role:Admin')->group(function () {
+        Route::resource('pegawai', PegawaiController::class)->except(['show', 'create', 'edit']);
+    });
 });

@@ -14,6 +14,11 @@ class Pegawai extends Model
 
     public $timestamps = false;
 
+    public function user()
+    {
+        return $this->hasOne(User::class, 'id_pegawai');
+    }
+
     public function rolePegawai()
     {
         return $this->hasMany(RolePegawai::class, 'id_pegawai');

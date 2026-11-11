@@ -35,4 +35,17 @@ class User extends Authenticatable
     {
         return $this->belongsTo(Pegawai::class, 'id_pegawai');
     }
+
+    public function hasRole(string ...$roles): bool
+    {
+        if (!$this->pegawai) {
+            return false;
+        }
+
+        return $this->pegawai->rolePegawai()
+            ->whereHas('role', function ($query) use ($roles) {
+                $query->whereIn('nama_role', $roles);
+            })
+            ->exists();
+    }
 }

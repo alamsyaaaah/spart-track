@@ -95,6 +95,26 @@
             color: var(--primary-dark);
         }
 
+        .submenu-container {
+            border-left: 2px solid #fed7aa;
+            margin-left: 20px;
+            padding-left: 6px;
+        }
+
+        .sidebar .nav-link.sub-link {
+            padding: 7px 12px;
+            font-size: 13px;
+            margin-bottom: 3px;
+        }
+
+        .transition-icon {
+            transition: transform 0.2s ease;
+        }
+
+        [aria-expanded="true"] .transition-icon {
+            transform: rotate(180deg);
+        }
+
         .main-content {
             margin-left: var(--sidebar-width);
             min-height: 100vh;
@@ -282,54 +302,7 @@
 
 <body>
 
-    <!-- Sidebar -->
-    <aside class="sidebar">
-        <a href="{{ route('dashboard') }}" class="brand">
-            <span class="brand-icon">
-                <i class="bi bi-box-seam"></i>
-            </span>
-            <span>Spart-Track</span>
-        </a>
-
-        <div class="menu-label">Menu Utama</div>
-
-        <nav class="sidebar-menu">
-            <a href="{{ route('dashboard') }}" class="nav-link active">
-                <i class="bi bi-grid-1x2"></i>
-                Dashboard
-            </a>
-
-            <a href="{{ route('spareparts.index') }}" class="nav-link">
-                <i class="bi bi-boxes"></i>
-                Data Sparepart
-            </a>
-
-            <a href="{{ route('stok.index') }}" class="nav-link">
-                <i class="bi bi-clipboard-data"></i>
-                Stok Inventaris
-            </a>
-
-            <a href="{{ route('toko.index') }}" class="nav-link">
-                <i class="bi bi-shop"></i>
-                Data Toko
-            </a>
-
-            <a href="{{ route('rak.index') }}" class="nav-link">
-                <i class="bi bi-grid"></i>
-                Data Rak
-            </a>
-        </nav>
-
-        <div class="menu-label mt-4">Akun</div>
-
-        <form action="{{ route('logout') }}" method="POST" class="px-1">
-            @csrf
-            <button type="submit" class="nav-link border-0 bg-transparent w-100 text-start">
-                <i class="bi bi-box-arrow-right"></i>
-                Logout
-            </button>
-        </form>
-    </aside>
+    @include('layouts.sidebar')
 
     <!-- Main Content -->
     <main class="main-content">
@@ -452,30 +425,52 @@
                         <div class="row g-2">
                             <div class="col-12 col-md-6">
                                 <a href="{{ route('spareparts.index') }}" class="quick-link">
-                                    <i class="bi bi-box-seam"></i>
+                                    <i class="bi bi-boxes"></i>
                                     <span>
-                                        <span class="d-block fw-semibold">Data Sparepart</span>
+                                        <span class="d-block fw-semibold">Master Sparepart</span>
                                         <span class="small muted">Kelola data barang</span>
                                     </span>
                                 </a>
                             </div>
 
                             <div class="col-12 col-md-6">
-                                <a href="{{ route('stok.index') }}" class="quick-link">
-                                    <i class="bi bi-clipboard-data"></i>
+                                <a href="{{ route('transaksi.index') }}" class="quick-link">
+                                    <i class="bi bi-arrow-left-right"></i>
                                     <span>
-                                        <span class="d-block fw-semibold">Stok Inventaris</span>
-                                        <span class="small muted">Pantau stok per toko</span>
+                                        <span class="d-block fw-semibold">Transaksi</span>
+                                        <span class="small muted">Pembelian, Penjualan, Transfer</span>
                                     </span>
                                 </a>
                             </div>
+
+                            <div class="col-12 col-md-6">
+                                <a href="{{ route('laporan.index') }}" class="quick-link">
+                                    <i class="bi bi-file-earmark-bar-graph"></i>
+                                    <span>
+                                        <span class="d-block fw-semibold">Laporan</span>
+                                        <span class="small muted">Laporan stok & ringkasan</span>
+                                    </span>
+                                </a>
+                            </div>
+
+                            @if(auth()->check() && auth()->user()->hasRole('Admin'))
+                            <div class="col-12 col-md-6">
+                                <a href="{{ route('pegawai.index') }}" class="quick-link">
+                                    <i class="bi bi-people"></i>
+                                    <span>
+                                        <span class="d-block fw-semibold">Manajemen Pegawai</span>
+                                        <span class="small muted">Buat akun login pegawai</span>
+                                    </span>
+                                </a>
+                            </div>
+                            @endif
 
                             <div class="col-12 col-md-6">
                                 <a href="{{ route('toko.index') }}" class="quick-link">
                                     <i class="bi bi-shop"></i>
                                     <span>
                                         <span class="d-block fw-semibold">Data Toko</span>
-                                        <span class="small muted">Kelola lokasi toko</span>
+                                        <span class="small muted">Kelola lokasi toko cabang</span>
                                     </span>
                                 </a>
                             </div>
@@ -485,7 +480,7 @@
                                     <i class="bi bi-grid"></i>
                                     <span>
                                         <span class="d-block fw-semibold">Data Rak</span>
-                                        <span class="small muted">Kelola penyimpanan</span>
+                                        <span class="small muted">Kelola penyimpanan rak</span>
                                     </span>
                                 </a>
                             </div>

@@ -68,6 +68,8 @@
 
         .actions { display: flex; gap: 6px; }
         .actions form { margin: 0; }
+        .qr-code { display: block; width: 96px; height: 96px; }
+        .qr-actions { display: flex; gap: 6px; }
     </style>
 </head>
 <body>
@@ -108,6 +110,9 @@
             <th>Merk</th>
             <th>Warna</th>
             <th>Harga</th>
+            @if($canManageQr)
+                <th>QR Code</th>
+            @endif
             <th>Aksi</th>
         </tr>
         </thead>
@@ -120,6 +125,23 @@
                 <td>{{ $sparepart->merk ?? '-' }}</td>
                 <td>{{ $sparepart->warna ?? '-' }}</td>
                 <td>Rp {{ number_format($sparepart->harga, 0, ',', '.') }}</td>
+                @if($canManageQr)
+                    <td>
+                        <img
+                            class="qr-code"
+                            src="{{ route('spareparts.qr.show', $sparepart, false) }}"
+                            alt="QR Code {{ $sparepart->barcode }}"
+                        >
+                        <div class="qr-actions">
+                            <a
+                                class="back"
+                                href="{{ route('spareparts.qr.download', $sparepart, false) }}"
+                            >
+                                Unduh PNG
+                            </a>
+                        </div>
+                    </td>
+                @endif
                 <td>
                     <div class="actions">
                         <a class="edit"
@@ -139,7 +161,7 @@
             </tr>
         @empty
             <tr>
-                <td colspan="7">Belum ada data sparepart.</td>
+                <td colspan="{{ $canManageQr ? 8 : 7 }}">Belum ada data sparepart.</td>
             </tr>
         @endforelse
         </tbody>

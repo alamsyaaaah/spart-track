@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -9,6 +8,7 @@ use App\Http\Controllers\StokController;
 use App\Http\Controllers\TokoController;
 use App\Http\Controllers\RakController;
 use App\Http\Controllers\PegawaiController;
+use App\Http\Controllers\SparepartQrController;
 use App\Http\Controllers\TransaksiController;
 use App\Http\Controllers\LaporanController;
 
@@ -37,6 +37,15 @@ Route::middleware('auth')->group(function () {
         ->name('dashboard');
 
     Route::resource('spareparts', SparepartController::class);
+
+    Route::middleware('role:Admin')
+        ->prefix('spareparts/{sparepart}/qr')
+        ->name('spareparts.qr.')
+        ->controller(SparepartQrController::class)
+        ->group(function () {
+            Route::get('/', 'show')->name('show');
+            Route::get('/download', 'download')->name('download');
+        });
 
     Route::get('/stok', [StokController::class, 'index'])
         ->name('stok.index');

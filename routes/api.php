@@ -14,6 +14,11 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/user', [AuthApiController::class, 'user']);
 
+    Route::get(
+        '/spareparts/barcode/{barcode}',
+        [SparepartApiController::class, 'showByBarcode']
+    );
+
     Route::get('/tokos', [TokoApiController::class, 'index']);
 
     Route::get('/spareparts', [SparepartApiController::class, 'index']);

@@ -11,8 +11,9 @@ class SparepartController extends Controller
     public function index()
     {
         $spareparts = Sparepart::orderBy('id', 'desc')->get();
+        $canManageQr = auth()->user()->hasRole('Admin');
 
-        return view('spareparts.index', compact('spareparts'));
+        return view('spareparts.index', compact('spareparts', 'canManageQr'));
     }
 
     public function create()
@@ -23,7 +24,7 @@ class SparepartController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'barcode' => ['required', 'string', 'max:255', 'unique:sparepart,barcode'],
+            'barcode' => ['required', 'string', 'max:50', 'unique:sparepart,barcode'],
             'nama' => ['required', 'string', 'max:255'],
             'deskripsi' => ['nullable', 'string'],
             'warna' => ['nullable', 'string', 'max:100'],
@@ -49,7 +50,7 @@ class SparepartController extends Controller
             'barcode' => [
                 'required',
                 'string',
-                'max:255',
+                'max:50',
                 Rule::unique('sparepart', 'barcode')->ignore($sparepart->id),
             ],
             'nama' => ['required', 'string', 'max:255'],

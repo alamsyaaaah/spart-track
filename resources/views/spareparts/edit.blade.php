@@ -33,7 +33,7 @@
         @method('PUT')
 
         <label>Barcode *</label>
-        <input type="text" name="barcode" value="{{ old('barcode', $sparepart->barcode) }}" required>
+        <input type="text" name="barcode" maxlength="50" value="{{ old('barcode', $sparepart->barcode) }}" required>
 
         <label>Nama Sparepart *</label>
         <input type="text" name="nama" value="{{ old('nama', $sparepart->nama) }}" required>

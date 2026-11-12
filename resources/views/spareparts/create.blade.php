@@ -32,7 +32,7 @@
         @csrf
 
         <label>Barcode *</label>
-        <input type="text" name="barcode" value="{{ old('barcode') }}" required>
+        <input type="text" name="barcode" maxlength="50" value="{{ old('barcode') }}" required>
 
         <label>Nama Sparepart *</label>
         <input type="text" name="nama" value="{{ old('nama') }}" required>

@@ -10,6 +10,7 @@ use App\Models\Sparepart2Toko;
 use App\Models\Transfer;
 use App\Models\DetailTransfer;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
 class InventoryService
@@ -19,7 +20,7 @@ class InventoryService
      */
     public function pembelian(array $data, array $items): Pembelian
     {
-        return DB::transaction(function () use ($data, $items) {
+        $pembelian = DB::transaction(function () use ($data, $items) {
             $pembelian = Pembelian::create($data);
 
             foreach ($items as $item) {
@@ -28,6 +29,13 @@ class InventoryService
                     'id_sparepart' => $item['id_sparepart'],
                     'jumlah' => $item['jumlah'],
                     'harga' => $item['harga'],
+                ]);
+
+                Log::info('Pembelian: mencari stok untuk ditambahkan.', [
+                    'id_pembelian' => $pembelian->id,
+                    'id_toko' => $data['id_toko'],
+                    'id_sparepart' => $item['id_sparepart'],
+                    'jumlah' => $item['jumlah'],
                 ]);
 
                 $stok = Sparepart2Toko::firstOrCreate(
@@ -45,11 +53,31 @@ class InventoryService
                     ->lockForUpdate()
                     ->firstOrFail();
 
+                Log::info('Pembelian: stok ditemukan dan dikunci.', [
+                    'id_pembelian' => $pembelian->id,
+                    'id_sparepart2toko' => $stok->id,
+                    'jumlah_sisa_sebelum_increment' => $stok->jumlah_sisa,
+                ]);
+
                 $stok->increment('jumlah_sisa', $item['jumlah']);
+                $stok->refresh();
+
+                Log::info('Pembelian: stok setelah increment.', [
+                    'id_pembelian' => $pembelian->id,
+                    'id_sparepart2toko' => $stok->id,
+                    'jumlah_sisa_setelah_increment' => $stok->jumlah_sisa,
+                ]);
             }
 
             return $pembelian;
         });
+
+        Log::info('Pembelian: transaksi selesai berhasil.', [
+            'id_pembelian' => $pembelian->id,
+            'status' => 'berhasil',
+        ]);
+
+        return $pembelian;
     }
 
     /**
